@@ -1,0 +1,34 @@
+BEGIN
+    CREATE ArrayList days
+    CREATE ArrayList temperatures
+
+    ADD "Monday" through "Sunday" to days list
+
+    FOR each day in days
+        PROMPT user: "Enter average temperature for [day]:"
+        READ temperature
+        ADD temperature to temperatures list
+    END FOR
+
+    LOOP
+        PROMPT user: "Enter a day of the week (Monday–Sunday) or 'week' to see all temperatures and average:"
+        READ input
+
+        IF input equals "week"
+            DISPLAY "Weekly Temperatures:"
+            SET total = 0
+            FOR i from 0 to size of days - 1
+                DISPLAY days[i] + ": " + temperatures[i]
+                ADD temperatures[i] to total
+            END FOR
+            COMPUTE average = total / 7
+            DISPLAY "Weekly Average Temperature: " + average
+            EXIT LOOP
+        ELSE IF input is in days list
+            FIND index of input in days
+            DISPLAY "The temperature on [input] was " + temperatures[index]
+        ELSE
+            DISPLAY "Invalid entry. Please enter a valid day or 'week'."
+        END IF
+    END LOOP
+END
